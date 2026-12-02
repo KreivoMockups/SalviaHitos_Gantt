@@ -385,7 +385,7 @@ function tareasHito(id) {
         <span><strong class="text-white">${esc(l.line)}</strong> · ${esc(l.owner)} · semanas ${l.from} a ${l.to} (${esc(sem(l.from))} → ${esc(sem(l.to))})<br><span class="text-slate-400 text-xs">${esc(l.status)}</span></span></li>`).join('');
     return `<h4 class="text-xs uppercase tracking-wider text-slate-400 mt-6 mb-2">Plan de cierre de este hito</h4>
         <ul class="space-y-2 text-sm text-slate-300">${ls}</ul>
-        ${tareas.length ? `<p class="text-xs text-slate-400 mt-3">${tareas.length} tareas por desarrollar asociadas (ver sección Plan de cierre).</p>` : ''}`;
+        ${tareas.some(t => !/^Terminada/.test(t.status)) ? `<p class="text-xs text-slate-400 mt-3">${tareas.filter(t => !/^Terminada/.test(t.status)).length} tareas por desarrollar asociadas (ver sección Plan de cierre).</p>` : ''}`;
 }
 function renderCierre() {
     const box = document.getElementById('plan-cierre');
@@ -423,7 +423,7 @@ function renderCierre() {
         const fuentes = Array.from(new Set(ts.map(t => t.source)));
         cuerpo = fuentes.map(f => {
             const filas = ts.filter(t => t.source === f).map(t => `<tr><td class="whitespace-nowrap">${esc(t.owner)}</td><td>${esc(t.task)}</td><td class="whitespace-nowrap">${esc(t.line)}</td>
-                <td class="text-center">${esc(t.hito)}</td><td class="text-center whitespace-nowrap">S${t.from}–S${t.to}</td><td class="whitespace-nowrap ${t.status === 'Abierto' || t.status === 'Por asignar' ? 'text-amber-400' : 'text-slate-400'}">${esc(t.status)}</td></tr>`).join('');
+                <td class="text-center">${esc(t.hito)}</td><td class="text-center whitespace-nowrap">S${t.from}–S${t.to}</td><td class="${/^Terminada/.test(t.status) ? 'text-emerald-400' : /^En (revisión|curso)/.test(t.status) ? 'text-sky-300' : t.status === 'Abierto' || t.status === 'Por asignar' ? 'text-amber-400' : 'text-slate-400'}">${esc(t.status)}</td></tr>`).join('');
             return `<h4 class="text-xs uppercase tracking-wider text-slate-400 mt-4 mb-1">${esc(f)}</h4>
                 <table class="hours w-full text-sm text-slate-300"><thead><tr class="text-[11px] uppercase text-slate-500"><th class="text-left">Responsable</th><th class="text-left">Tarea</th><th class="text-left">Línea</th><th>Hito</th><th>Semanas</th><th class="text-left">Estado</th></tr></thead><tbody>${filas}</tbody></table>`;
         }).join('') || '<p class="text-sm text-slate-500">Sin tareas para esta persona.</p>';
@@ -444,7 +444,7 @@ function renderCierre() {
             <div>
                 <span class="text-xs font-bold bg-slate-700/60 text-slate-200 px-2 py-1 rounded tracking-widest mb-2 inline-block uppercase">Plan de cierre · prórroga al 31-dic-2026</span>
                 <h3 class="text-2xl font-bold text-white tracking-wide">Lo que falta para completar el desarrollo</h3>
-                <p class="text-sm text-slate-400 mt-1">${C.lines.length} líneas de trabajo · ${C.tasks.length} tareas por desarrollar · ${C.docs.length} documentos. El desarrollo termina en la semana ${ultDev} (${esc(finDev)}); lo que sigue queda para capacitación y entrega.</p>
+                <p class="text-sm text-slate-400 mt-1">${C.lines.length} líneas de trabajo · ${C.tasks.filter(t => !/^Terminada/.test(t.status)).length} tareas por desarrollar${C.tasks.some(t => /^Terminada/.test(t.status)) ? ` (y ${C.tasks.filter(t => /^Terminada/.test(t.status)).length} ya terminadas)` : ''} · ${C.docs.length} documentos. El desarrollo termina en la semana ${ultDev} (${esc(finDev)}); lo que sigue queda para capacitación y entrega.</p>
             </div>
             <div class="flex flex-wrap gap-2 items-center">
                 ${tab('gantt', 'Cronograma')}${tab('tareas', 'Tareas por desarrollar')}${tab('docs', 'Documentación')}

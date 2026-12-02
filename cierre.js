@@ -1,13 +1,14 @@
-/* Plan de cierre SALVIA (Instrucciones de cierre v1.2, corte 13-nov-2026).
+/* Plan de cierre SALVIA (Instrucciones de cierre v1.3, corte 2-dic-2026).
    Une las tareas del plan con las pantallas de la Red de acción (ids de N en datos.js).
    Ajustado el 18-nov-2026 con las capturas del servidor de pruebas (39 pantallas, 11 roles) y la póliza expedida.
+   Actualizado el 2-dic-2026 con el export de Jira del proyecto PSWYA (última actualización de las incidencias: 29-nov) y las horas corregidas al 30-nov.
    Para actualizar: cambie el estado de una tarea o de una pantalla y suba este archivo.
    Estados de tarea: hecho, revision, curso, porhacer, sintarea, cliente, confirmar, plan.
    Estados de pantalla en el cierre: prod, testing, revision, parcial, pendprod, sintarea, mock. */
 const CIERRE = {
-  version: '1.2',
-  corte: '13-nov-2026',
-  fuentes: 'Tablero de hitos (corte 10-nov), Jira al 13-nov (Sprints 22 a 24), Red de acción y capturas del servidor de pruebas al 18-nov (39 pantallas, 11 roles)',
+  version: '1.3',
+  corte: '2-dic-2026',
+  fuentes: 'Tablero de hitos (corte 10-nov), Jira PSWYA exportado el 2-dic (incidencias actualizadas hasta el 29-nov), Red de acción y capturas del servidor de pruebas al 18-nov (39 pantallas, 11 roles)',
 
   semanas: [
     ['S1', '2026-10-26', '2026-10-31', 'Desarrollo'], ['S2', '2026-11-02', '2026-11-07', 'Desarrollo · despliegue 1'],
@@ -88,9 +89,9 @@ const CIERRE = {
 
   // id, quién, texto, semana inicial, semana final, estado, pantallas, historias, jira, nota, etiquetas
   tareas: [
-    ['af-alerta', ['af'], 'Núcleo de la Alerta inminente en Registro V3: activar la alerta y pausar la actividad del operador', 1, 3, 'sintarea', ['ai', 'ing'], ['B'], '', 'Prioridad de la semana 4.', ['alerta']],
-    ['af-boton', ['af'], 'Botón reutilizable de activación en Seguimiento, Psicosocial, Medidas y Territorio, con cada dueño de franja', 3, 5, 'sintarea', ['ai', 'mseg', 'mps', 'mag', 'mbar'], ['A', 'B'], '', '', ['alerta']],
-    ['af-hallazgos', ['af'], 'Hallazgos de supervisión del registro: entidad que no se asocia al guardar, etiqueta del checklist y canales de activación que no generan tareas', 1, 3, 'revision', ['ing', 'gs'], ['A'], 'PSWYA-846 a 848', '', []],
+    ['af-alerta', ['af'], 'Núcleo de la Alerta inminente en Registro V3: activar la alerta y pausar la actividad del operador', 1, 3, 'sintarea', ['ai', 'ing'], ['B'], '', 'Prioridad de la semana 4. Jira al 2-dic: sin tarea propia para el núcleo; las PSWYA-932 y 956 solo cubren activarla desde el detalle del caso.', ['alerta']],
+    ['af-boton', ['af'], 'Botón reutilizable de activación en Seguimiento, Psicosocial, Medidas y Territorio, con cada dueño de franja', 3, 5, 'curso', ['ai', 'mseg', 'mps', 'mag', 'mbar'], ['A', 'B'], 'PSWYA-932 y 956', 'Jira al 2-dic: la activación desde el detalle del caso (Seguimiento) está en curso con Brandon (PSWYA-932; la 956 por hacer). Faltan Psicosocial, Medidas y Territorio.', ['alerta']],
+    ['af-hallazgos', ['af'], 'Hallazgos de supervisión del registro: entidad que no se asocia al guardar, etiqueta del checklist y canales de activación que no generan tareas', 1, 3, 'revision', ['ing', 'gs'], ['A'], 'PSWYA-846 a 848', 'Las tres siguen en revisión en Jira al 2-dic.', []],
     ['af-sprint22', ['af'], 'Registro V3 y Reporte V2 del Sprint 22: cerrar en Jira las 12 tareas (sus horas ya se reportaron en octubre)', 4, 4, 'porhacer', ['rep', 'mis', 'ing', 'tz', 'gs'], ['A'], 'PSWYA-897 a 908', '', []],
     ['af-paquete', ['af', 'ca'], 'Paquete del despliegue de la semana 2: Registro V3 y gestión de reportes', 2, 2, 'confirmar', ['rep', 'mis', 'rec', 'gs'], ['A'], '', '', ['despliegue']],
     ['af-filtro', ['af', 'sr'], 'Filtro de casos a escalar en la Lista de casos, que reemplaza el tablero del Mecanismo', 2, 3, 'sintarea', ['caso', 'cmec'], ['A'], '', 'Requiere validación de SALVIA. Confirmado el 18-nov: la Lista de casos todavía no tiene ese filtro.', []],
@@ -100,38 +101,40 @@ const CIERRE = {
     ['br-guiones', ['br'], 'Guiones de prueba reproducibles en Playwright para las tres historias, incluida la reapertura de casos', 1, 3, 'sintarea', ['rep', 'ing', 'gs', 'mseg', 'mbar', 'cmec', 'ai', 'met', 'mag', 'bus'], ['A', 'B', 'C'], '', 'Criterio de aceptación: video del guion en producción.', ['qa']],
     ['br-validar', ['br'], 'Validar con SALVIA dónde quedan las recomendaciones del equipo técnico y la respuesta de las entidades en Mis acciones institucionales', 1, 3, 'hecho', ['mbar', 'cent'], ['A'], 'PSWYA-892 y 894', 'Validado el 2-nov.', ['qa']],
     ['br-qa-barreras', ['br'], 'QA de asignaciones y alertas por barreras', 2, 3, 'hecho', ['mseg', 'mbar'], ['A'], 'PSWYA-909', 'Completado el 9-nov.', ['qa']],
-    ['br-qa-entidades', ['br'], 'QA de creación de entidades y usuarios', 3, 4, 'revision', ['dir', 'cent'], ['A'], 'PSWYA-911', '', ['qa']],
-    ['br-qa-medidas', ['br'], 'QA del flujo de Medidas de Emergencia', 3, 4, 'porhacer', ['met', 'msup', 'mag', 'mcon', 'cruz'], ['B'], 'PSWYA-910', 'Desde el 18-nov hay usuarios de prueba para sm, am, sc y cr; falta el rol te. Antes de la aceptación de la historia B hace falta una remisión con cotizaciones reales que llegue hasta el Convenio.', ['qa']],
-    ['br-qa-registro', ['br'], 'QA de Reporte y Registro nuevos', 3, 4, 'porhacer', ['rep', 'mis', 'rec', 'ing', 'gs'], ['A'], 'PSWYA-805', '', ['qa']],
+    ['br-qa-entidades', ['br'], 'QA de creación de entidades y usuarios', 3, 4, 'revision', ['dir', 'cent'], ['A'], 'PSWYA-911, 923, 964 y 965', 'En revisión en Jira al 2-dic.', ['qa']],
+    ['br-qa-medidas', ['br'], 'QA del flujo de Medidas de Emergencia', 3, 4, 'revision', ['met', 'msup', 'mag', 'mcon', 'cruz'], ['B'], 'PSWYA-910, 925, 963 y 966', 'En revisión en Jira al 2-dic (cuatro tareas de QA de Brayan, dos de ellas del 28-nov). Desde el 18-nov hay usuarios de prueba para sm, am, sc y cr; falta el rol te. Antes de la aceptación de la historia B hace falta una remisión con cotizaciones reales que llegue hasta el Convenio.', ['qa']],
+    ['br-qa-registro', ['br'], 'QA de Reporte y Registro nuevos', 3, 4, 'revision', ['rep', 'mis', 'rec', 'ing', 'gs'], ['A'], 'PSWYA-805', 'En revisión en Jira; última actualización el 24-nov.', ['qa']],
     ['br-docs-seg', ['br'], 'Los 11 documentos técnicos de Seguimiento (módulo al 95 %)', 1, 3, 'confirmar', ['caso', 'area', 'mseg', 'mtar'], [], '', 'Sin registro en Jira.', ['doc']],
     ['br-bandeja', ['br'], 'Bandeja de alertas por validar y casos con alerta', 4, 6, 'sintarea', ['ges', 'hist'], ['B'], '', '', ['alerta']],
     ['br-seguimiento', ['br'], 'Cerrar los hallazgos abiertos de Seguimiento y documentar Reporte y Registro (semanas 5 y 6)', 4, 6, 'plan', ['caso', 'mseg', 'rep', 'ing'], ['A'], '', '', ['doc']],
-    ['br-manuales', ['br'], 'Manuales de usuario para las capacitaciones y documentación de Medidas', 7, 8, 'curso', ['met', 'msup', 'mag', 'mcon'], [], 'PSWYA-893', 'Los manuales de usuario arrancaron antes de lo previsto.', ['doc']],
+    ['br-manuales', ['br'], 'Manuales de usuario para las capacitaciones y documentación de Medidas', 7, 8, 'curso', ['met', 'msup', 'mag', 'mcon'], [], 'PSWYA-893, 968 y 969', 'Los manuales de usuario arrancaron antes de lo previsto. Al 29-nov también están en revisión la presentación de capacitación de Seguimiento y Psicosocial (968) y las demos de alerta por barreras y seguimiento (969).', ['doc']],
 
-    ['jn-medidas', ['jn'], 'Medidas: caracterización, revisión del supervisor, trazabilidad y cotizaciones de la Supervisión del Convenio, gestión por el enlace y medidas otorgadas por Cruz Roja', 1, 4, 'revision', ['mag', 'msup', 'mcon', 'ment', 'cruz'], ['B'], 'PSWYA-896', 'Al 18-nov el Convenio no tiene controles para aprobar y Cruz Roja no puede marcar la medida como otorgada; las remisiones de prueba tienen estados cargados a mano.', []],
-    ['jn-mecanismo', ['jn'], 'El caso llega al mecanismo al gestionar la alerta por barreras, sin redigitar datos', 2, 3, 'revision', ['mbar', 'cmec'], ['A'], 'PSWYA-890', '', []],
-    ['jn-recomend', ['jn'], 'Recomendaciones del equipo técnico guardadas en Atención SALVIA', 2, 3, 'revision', ['mbar'], ['A'], 'PSWYA-891', '', []],
-    ['jn-caract', ['jn'], 'Caracterización visible en Medidas de Emergencia', 4, 4, 'porhacer', ['mag'], ['B'], 'PSWYA-916', 'La entrevista de caracterización ya se ve en el detalle (captura del 18-nov), aunque la página no carga caracterizacion-view.js; confirmar si se puede cerrar.', []],
-    ['jn-diferenciadas', ['jn'], 'Estado de las medidas diferenciadas visible en Atención SALVIA', 4, 4, 'porhacer', ['caso', 'mag'], ['B'], 'PSWYA-917', '', []],
+    ['jn-medidas', ['jn'], 'Medidas: caracterización, revisión del supervisor, trazabilidad y cotizaciones de la Supervisión del Convenio, gestión por el enlace y medidas otorgadas por Cruz Roja', 1, 4, 'revision', ['mag', 'msup', 'mcon', 'ment', 'cruz'], ['B'], 'PSWYA-896', 'Al 18-nov el Convenio no tiene controles para aprobar y Cruz Roja no puede marcar la medida como otorgada; las remisiones de prueba tienen estados cargados a mano. Jira al 2-dic: trazabilidad (938), cotizaciones (939), aprobación por medida (940) y beneficiarios (942) en revisión; el otorgamiento por fases (941) en curso; siete errores nuevos de la caracterización del 28-nov (979 a 986).', []],
+    ['jn-mecanismo', ['jn'], 'El caso llega al mecanismo al gestionar la alerta por barreras, sin redigitar datos', 2, 3, 'revision', ['mbar', 'cmec'], ['A'], 'PSWYA-890 y 835', 'En revisión en Jira al 2-dic.', []],
+    ['jn-recomend', ['jn'], 'Recomendaciones del equipo técnico guardadas en Atención SALVIA', 2, 3, 'revision', ['mbar'], ['A'], 'PSWYA-891 y 837', 'En revisión en Jira al 2-dic.', []],
+    ['jn-caract', ['jn'], 'Caracterización visible en Medidas de Emergencia', 4, 4, 'revision', ['mag'], ['B'], 'PSWYA-916 y 935', 'En revisión en Jira al 2-dic. La entrevista de caracterización ya se ve en el detalle (captura del 18-nov), aunque la página no carga caracterizacion-view.js; confirmar si se puede cerrar.', []],
+    ['jn-diferenciadas', ['jn'], 'Estado de las medidas diferenciadas visible en Atención SALVIA', 4, 4, 'revision', ['caso', 'mag'], ['B'], 'PSWYA-917 y 936', 'En revisión en Jira al 2-dic.', []],
     ['jn-activacion', ['jn'], 'Activación de rutas desde la Alerta inminente por el agente de notificaciones', 3, 4, 'sintarea', ['act'], ['B'], '', '', ['alerta']],
-    ['jn-enlace', ['jn'], 'Enlace territorial: acciones y trazabilidad visibles fuera de la línea de tiempo', 4, 7, 'porhacer', ['mbar'], ['A'], 'PSWYA-915', 'El detalle de la barrera ya muestra «Seguimientos a esta barrera» con las actuaciones (captura del 18-nov); confirmar si eso cumple la tarea.', []],
+    ['jn-enlace', ['jn'], 'Enlace territorial: acciones y trazabilidad visibles fuera de la línea de tiempo', 4, 7, 'revision', ['mbar'], ['A'], 'PSWYA-915', 'En revisión en Jira al 2-dic (la 934, duplicada, en curso). El detalle de la barrera ya muestra «Seguimientos a esta barrera» con las actuaciones (captura del 18-nov); confirmar si eso cumple la tarea.', []],
 
-    ['bm-usuario', ['bm'], 'Usuario de entidad creado solo desde el Directorio de Entidades (vínculo correcto desde el administrador)', 1, 2, 'revision', ['dir', 'cent'], ['A'], 'PSWYA-887', '', []],
-    ['bm-hallazgos', ['bm'], 'Seis hallazgos sin asignar de Rutas (109, 111, 112, 114, 115 y 119)', 1, 2, 'cliente', ['cent', 'dir', 'not'], ['A'], '', 'Esperan que SALVIA defina los campos.', []],
-    ['bm-nacionales', ['bm'], 'Revisión de entidades nacionales y departamentales', 4, 4, 'porhacer', ['dir'], ['A'], 'PSWYA-912', '', []],
-    ['bm-agente', ['bm'], 'Confirmación del agente asignado en los casos', 4, 4, 'porhacer', ['caso'], ['A'], 'PSWYA-914', '', []],
+    ['bm-usuario', ['bm'], 'Usuario de entidad creado solo desde el Directorio de Entidades (vínculo correcto desde el administrador)', 1, 2, 'revision', ['dir', 'cent'], ['A'], 'PSWYA-887 y 830', 'En revisión en Jira al 2-dic.', []],
+    ['bm-hallazgos', ['bm'], 'Cuatro hallazgos sin asignar de Rutas (111, 112, 114 y 115)', 1, 2, 'cliente', ['cent', 'dir', 'not'], ['A'], '', 'Esperan que SALVIA defina los campos. El 109 (instituciones por sector) y el 119 (aprobación de Notificaciones) ya se terminaron en Jira el 17-nov (PSWYA-945 a 947 y 951).', []],
+    ['bm-nacionales', ['bm'], 'Revisión de entidades nacionales y departamentales', 4, 4, 'revision', ['dir'], ['A'], 'PSWYA-912 y 928', 'En revisión en Jira al 2-dic.', []],
+    ['bm-agente', ['bm'], 'Confirmación del agente asignado en los casos', 4, 4, 'revision', ['caso'], ['A'], 'PSWYA-914 y 927', 'La 927 (confirmar que agentId muestra el agente en la lista y en el detalle) está en revisión en Jira; la 914 sigue por hacer.', []],
     ['bm-alcaldias', ['bm'], 'Ciclo de la entidad con las alcaldías piloto (Puerto Inírida, Leticia, Mitú) y Amazonía', 3, 5, 'plan', ['cent', 'mtar', 'not'], ['A'], '', '', []],
     ['bm-expediente', ['bm'], 'Expediente unificado dentro de Rutas (responsable por confirmar)', 3, 5, 'sintarea', ['caso', 'cent', 'cmec'], ['A', 'C'], '', '', []],
     ['bm-alerta', ['bm'], 'Alerta inminente desde el enlace territorial y la entidad', 4, 5, 'sintarea', ['ai', 'mbar', 'cent'], ['B'], '', '', ['alerta']],
-    ['bm-psico', ['bm', 'sr'], 'Versión definitiva de los formularios de Psicosocial', 3, 5, 'porhacer', ['mps'], ['B'], 'PSWYA-889 y 913', '', []],
+    ['bm-psico', ['bm', 'sr'], 'Versión definitiva de los formularios de Psicosocial', 3, 5, 'porhacer', ['mps'], ['B'], 'PSWYA-889, 913 y 926', 'En Jira, la 889 y la 913 siguen por hacer; la 926 (Formulario Psicosocial) está en revisión.', []],
 
     ['sr-remisiones', ['sr'], 'Flujo de remisiones de Medidas: escalamiento a Cruz Roja, entrega y confirmación de la medida inmediata, revisión del Equipo Técnico, devolución y descarte, asignación del agente y contacto 3x3', 1, 4, 'hecho', ['met', 'msup', 'mag', 'cruz'], ['B'], 'PSWYA-879', 'Terminado el 30-oct (Sprint 22).', []],
     ['sr-intentos', ['sr'], 'Contacto en Medidas sin el límite de tres intentos', 3, 3, 'hecho', ['mag'], ['B'], 'PSWYA-918', 'Terminado el 9-nov.', []],
     ['sr-v4', ['sr'], 'Formulario de seguimiento V4 sembrado sin reemplazar el vigente', 1, 3, 'hecho', ['mseg'], ['A'], 'PSWYA-871 a 878', 'Terminado el 26-oct.', []],
-    ['sr-qa-v4', ['sr', 'br'], 'QA del nuevo formulario de seguimiento V4', 4, 4, 'porhacer', ['mseg'], ['A'], 'PSWYA-922', 'La tarea no tiene responsable asignado en Jira. El V4 ya está integrado en la página de seguimiento (captura del 18-nov).', ['qa']],
+    ['sr-qa-v4', ['sr', 'br'], 'QA del nuevo formulario de seguimiento V4', 4, 4, 'hecho', ['mseg'], ['A'], 'PSWYA-922', 'Finalizada en Jira el 25-nov, sin responsable asignado (la PSWYA-952, de la misma QA, sigue en revisión). El V4 ya está integrado en la página de seguimiento (captura del 18-nov).', ['qa']],
     ['sr-listado', ['sr'], 'Listado de casos ampliado con filtros por fecha, pantalla de reporte por agentes y descarga de casos con filtros para el supervisor', 3, 3, 'hecho', ['caso', 'area'], ['A'], 'PSWYA-919 a 921', 'Terminado el 9-nov.', []],
     ['sr-3x3', ['sr'], 'Botón exclusivo de intento de contacto y cierre por falta de contacto en el 3x3 de Psicosocial', 4, 7, 'hecho', ['mps'], ['B'], 'PSWYA-886', 'Adelantado: estaba previsto para las semanas 4 a 7.', []],
     ['sr-alerta', ['sr'], 'Alerta inminente en Medidas (riesgo inminente hacia Cruz Roja) y en Psicosocial', 3, 6, 'sintarea', ['ai', 'mag', 'mps', 'cruz'], ['B'], '', 'Depende de la regla de riesgo inminente que debe fijar SALVIA.', ['alerta']],
+    ['sr-bugs-et', ['sr'], 'Medidas: acceso y ruta del Equipo Técnico a las remisiones, revisión de la medida sin error, «Remitir a equipos» con remisión inminente y tareas completadas con su autor', 5, 5, 'hecho', ['met', 'msup', 'mag'], ['B'], 'PSWYA-988 a 992', 'Resuelta en FigJam (pulgar arriba, Sprint 23 Nov). Las cinco siguen «por hacer» en Jira: falta cerrarlas.', ['qa']],
+    ['sr-diagrama', ['sr'], 'Diagrama de las líneas que modifican el estado del caso', 5, 5, 'hecho', ['caso'], ['A'], 'PSWYA-987', 'Resuelta en FigJam (pulgar arriba, Sprint 23 Nov). Sigue «por hacer» en Jira.', ['doc']],
     ['sr-app', ['sr'], 'App MASP: documentar lo publicado en Google Play (directorio, sincronización, Línea 155, botón de alerta) para el manual y el video', 5, 8, 'plan', ['dir'], [], '', 'App Store solo si SALVIA lo decide.', ['doc']],
 
     ['ca-desp2', ['ca'], 'Despliegue a main de la semana 2, con respaldo y plan de reversa', 2, 2, 'confirmar', ['rep', 'mis', 'rec', 'gs', 'cent', 'cmec'], ['A', 'B', 'C'], '', 'La última sincronización del repositorio (26-oct) mostraba main en el 10-sep.', ['despliegue']],
@@ -191,10 +194,11 @@ const CIERRE = {
   ],
 
   novedades: [
-    ['Terminado', 'ok', 'Flujo de remisiones de Medidas (Sprint 22) y, el 9-nov, contacto en Medidas sin límite de tres intentos, listado de casos con filtros por fecha, reporte por agentes y descarga para el supervisor. También el botón de intento de contacto del 3x3 de Psicosocial (adelantado) y la siembra del formulario de seguimiento V4.'],
+    ['Terminado', 'ok', 'Flujo de remisiones de Medidas (Sprint 22) y, el 9-nov, contacto en Medidas sin límite de tres intentos, listado de casos con filtros por fecha, reporte por agentes y descarga para el supervisor. También el botón de intento de contacto del 3x3 de Psicosocial (adelantado) y la siembra del formulario de seguimiento V4. Del 17 al 25-nov se cerraron en Jira nueve ajustes de Medidas y entidades (concepto técnico visible, entidades genéricas por sector, aprobación de Notificaciones antes de enviar a la entidad), el diccionario de estados, el filtro «Radicado por», el contador de oficios, el reporte ciudadano nuevo y el QA del formulario de seguimiento V4.'],
+    ['Resuelto en FigJam', 'ok', 'El tablero marca con pulgar arriba 13 tarjetas del equipo de Santiago: 7 de los sprints del 2, 9 y 16 de noviembre, que coinciden con tareas completadas en Jira, y 6 del Sprint 23 Nov (PSWYA-987 a 992) que Jira todavía tiene por hacer. El tablero también señala sin respuesta que el enlace territorial no tiene ruta para gestionar la medida en territorio.'],
     ['Validado con SALVIA', 'ok', 'El 2-nov: dónde quedan las recomendaciones del equipo técnico y la respuesta de las entidades en Mis acciones institucionales. El 9-nov se completó el QA de asignaciones y alertas por barreras.'],
-    ['En revisión', 'build', '57 issues en Jira, 52 de octubre. De noviembre: envío al mecanismo, recomendaciones guardadas, tareas del flujo de Medidas de Juan, usuario de entidad desde el administrador y QA de entidades y usuarios.'],
-    ['Por hacer', 'warn', 'Nueve tareas nuevas de noviembre y las 12 de Registro V3 y Reporte V2 del Sprint 22, abiertas en Jira aunque sus horas ya se reportaron.'],
+    ['En revisión', 'build', '98 issues en Jira al 2-dic: 52 de octubre y 42 de noviembre. Entre ellas, envío al mecanismo, recomendaciones guardadas, tareas del flujo de Medidas de Juan, usuario de entidad desde el administrador, QA de entidades, de Medidas y de Registro, y los errores de caracterización del 28-nov.'],
+    ['Por hacer', 'warn', 'Las 12 de Registro V3 y Reporte V2 del Sprint 22, abiertas en Jira aunque sus horas ya se reportaron, y 22 nuevas desde el 17-nov (19 errores y 3 tareas), casi todas del 28-nov.'],
     ['Sin tareas en Jira', 'risk', 'Núcleo y bandeja de la Alerta inminente, activación de rutas, filtro de casos a escalar, expediente unificado, registro de familiares y guiones de prueba. Son el camino crítico de las semanas 4 a 6.'],
     ['Confirmado en pruebas', 'ok', 'El 17 y 18-nov se revisaron 39 pantallas del servidor de pruebas con 11 roles; cubren 20 de las 30 de la Red de acción. Funcionan el formulario de seguimiento V4 integrado, el registro de la atención psicosocial con barreras y entidades, la caracterización visible en Medidas y la carga de cotizaciones de Cruz Roja.'],
     ['Hallazgos en pruebas', 'risk', 'La aprobación del Convenio y el otorgamiento de Cruz Roja no se pueden probar todavía; la Lista de casos no tiene el filtro de casos a escalar; la Alerta inminente no aparece en ningún rol; Consultar reportes y Primer contacto traen datos personales en la página.'],
@@ -202,10 +206,10 @@ const CIERRE = {
     ['Por confirmar', 'warn', 'Despliegue a main de la semana 2 y las decisiones de SALVIA de la semana 1 distintas de las dos validadas.']
   ],
 
-  horas: { restantes: 597.5, b1: 127.5, b2: 470, porSemana: 85, corte: '31-oct', octubre: 584.5, reprocesosOct: 215 },
+  horas: { restantes: 361.9, b1: 0, b2: 361.9, porSemana: 85, corte: '30-nov', octubre: 504.5, reprocesosOct: 215 },
 
   hitos: {
-    M1: '36 hallazgos críticos o altos abiertos (última revisión del 8-oct); Rutas y entidades en testing; 57 issues en revisión en Jira',
+    M1: '36 hallazgos críticos o altos abiertos (última revisión del 8-oct); Rutas y entidades en testing; 98 issues en revisión en Jira (2-dic)',
     M2: 'Registro V3 en testing; Alerta inminente por extender; rangos del puntaje por confirmar',
     M4: 'Preguntas OSIGD dentro de Registro V3; falta su paso a producción',
     M5: 'Formulario ASP dentro del registro; tratamiento del módulo integral sin decisión',
@@ -231,8 +235,8 @@ const CIERRE = {
   ],
 
   riesgos: [
-    ['Horas insuficientes', '597,5 h cobrables al 31-oct, solo 127,5 h en Bolsa 1; octubre usó 584,5 h', 'Tope de unas 85 h por semana, con la Bolsa 2 como respaldo de la Bolsa 1'],
-    ['Hallazgos que no terminan', '36 críticos o altos abiertos en M1; 57 issues en revisión en Jira', 'Solo entra un hallazgo si bloquea una de las tres historias'],
+    ['Horas insuficientes', '361,9 h cobrables al 30-nov, todas en Bolsa 2: la Bolsa 1 llegó a su tope de 3.744 h; octubre usó 504,5 h', 'Plan de diciembre de 361,9 h (91, 99, 87 y 84,9 h por semana), con la Bolsa 2 como única reserva'],
+    ['Hallazgos que no terminan', '36 críticos o altos abiertos en M1; 98 issues en revisión en Jira (2-dic)', 'Solo entra un hallazgo si bloquea una de las tres historias'],
     ['Despliegue único y tardío', 'Despliegue de la semana 2 por confirmar', 'Despliegues en S2, S4 y S6; congelamiento en S7'],
     ['Alerta inminente a medias', 'Cuatro pantallas por construir y ninguna tarea en Jira al 13-nov', 'Un solo componente reutilizable, integrado por Andrés Felipe; QA la prueba en las cuatro franjas'],
     ['Sobrecarga de personas', 'Brayan con tres líneas y la documentación; Juan y Santiago con Medidas y otra línea', 'Medidas va primero (S1 a S4); los arreglos de QA se reparten según capacidad'],
