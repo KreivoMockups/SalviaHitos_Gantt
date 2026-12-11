@@ -406,7 +406,7 @@ def generar_registry():
             return str(f.date()) if pd.notnull(f) else ""
         cierre = {
             "weeks": [{"n": int(r['Semana']), "label": texto(r['Etiqueta']), "start": fecha_txt(r['Inicio']), "end": fecha_txt(r['Fin']),
-                       "use": texto(r['Uso'])} for r in filas('Semanas_Cierre')],
+                       "use": texto(r['Uso']), "focus": texto(r.get('Foco')), "hours": numero(r.get('Horas_Plan'))} for r in filas('Semanas_Cierre')],
             "lines": [{"line": texto(r['Linea']), "stage": texto(r['Etapa']), "status": texto(r['Estado']), "owner": texto(r['Responsable']),
                        "from": int(numero(r['Semana_Inicio'], 1)), "to": int(numero(r['Semana_Fin'], 1)),
                        "hitos": [h.strip() for h in texto(r.get('Hitos')).split(',') if h.strip()], "items": texto(r.get('Items_EDT'))}

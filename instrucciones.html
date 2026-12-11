@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -154,12 +154,21 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px
 }
 @media print { nav.secs, .toolbar, .top { display: none; } section { break-inside: avoid-page; } }
 </style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_ApprovalStatus msdt:dt="string">0</mso:_ApprovalStatus>
+<mso:_ApprovalAssignedTo msdt:dt="string"></mso:_ApprovalAssignedTo>
+<mso:_ApprovalRespondedBy msdt:dt="string"></mso:_ApprovalRespondedBy>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <a href="index.html">&larr; Dashboard de hitos</a><span class="sep">|</span>
     <a href="pipeline.html">Red de acción (pipeline)</a><span class="sep">|</span>
+    <a href="plan_ejecutivo.html">Plan ejecutivo de cierre</a><span class="sep">|</span>
     <span>Instrucciones de cierre</span>
   </div>
   <header>
@@ -237,8 +246,8 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px
 </div>
 
 <script src="datos.js"></script>
-<script src="cierre.js"></script>
-<script src="registry.js"></script>
+<script src="cierre.js?v=20261210"></script>
+<script src="registry.js?v=20261210"></script>
 <script>
 (() => {
   const C = CIERRE;
@@ -247,15 +256,17 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px
   const $ = s => document.querySelector(s);
   const per = Object.fromEntries(C.personas.map(p => [p.id, p]));
   const corto = id => per[id].nombre.split(' ').slice(0, id === 'af' || id === 'ap' ? 2 : 1).join(' ');
-  const TASKS = C.tareas.map(([id, quien, txt, s1, s2, estado, pantallas, historias, jira, nota, tags]) => ({ id, quien, txt, s1, s2, estado, pantallas, historias, jira, nota, tags }));
+  const TASKS = C.tareas.map(([id, quien, txt, s1, s2, estado, pantallas, historias, jira, nota, tags, cota]) => ({ id, quien, txt, s1, s2, estado, pantallas, historias, jira, nota, tags, cota }));
 
   // Semana actual según la fecha de hoy
   const hoy = new Date(); const iso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
   let semHoy = 0;
   C.semanas.forEach(([, ini], i) => { if (iso >= ini) semHoy = i + 1; });
   const terminado = t => t.estado === 'hecho';
-  const atrasada = t => !terminado(t) && t.estado !== 'curso' && semHoy > t.s2 && t.s2 < 9;
+  // Con cota (fecha límite de la tarea) se vence al pasar esa fecha; sin cota, al pasar su semana final salvo que esté en curso.
+  const atrasada = t => !terminado(t) && (t.cota ? iso > t.cota : (t.estado !== 'curso' && semHoy > t.s2 && t.s2 < 9));
   const semTxt = t => t.s1 === t.s2 ? `S${t.s1}` : `S${t.s1} a S${t.s2}`;
+  const cotaTxt = t => t.cota ? `<span title="Fecha límite de la tarea">cota ${fmt(t.cota)}</span>` : '';
 
   const pillT = t => { const [l, c] = C.estadosTarea[t.estado]; return `<span class="pill c-${c}">${l}</span>`; };
   const estP = id => C.pantallas[id] || ['mock', ''];
@@ -271,20 +282,20 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px
   document.querySelectorAll('.corte').forEach(e => e.textContent = C.corte);
   const sem = C.semanas[semHoy - 1];
   const fmt = d => { const [y, m, dd] = d.split('-'); return `${+dd}-${['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][m - 1]}`; };
-  $('#meta').innerHTML = `Corte del contenido: ${esc(C.corte)} · ${esc(C.fuentes)}.<br>Hoy: ${sem ? `semana ${semHoy} de 8 (${fmt(sem[1])} al ${fmt(sem[2])}) · ${esc(sem[3])}` : 'antes del plan de cierre'}.`;
+  $('#meta').innerHTML = `Corte del contenido: ${esc(C.corte)} · ${esc(C.fuentes)}.<br>Hoy: ${sem ? `semana ${semHoy} de ${C.semanas.length} (${fmt(sem[1])} al ${fmt(sem[2])}) · ${esc(sem[3])}` : 'antes del plan de cierre'}.`;
 
   // KPIs
   const cuenta = e => TASKS.filter(t => t.estado === e).length;
   const vencidas = C.cliente.filter(c => (c[4] === 'abierta' || c[4] === 'parcial') && c[5] < iso).length;
   const sinDueno = N.filter(n => !['prod'].includes(estP(n[0])[0]) && !TASKS.some(t => t.pantallas.includes(n[0]))).length;
   const kp = [
-    ['Semana actual', sem ? `${semHoy} de 8` : '—', sem ? `${fmt(sem[1])} al ${fmt(sem[2])}` : ''],
+    ['Semana actual', sem ? `${semHoy} de ${C.semanas.length}` : '—', sem ? `${fmt(sem[1])} al ${fmt(sem[2])}` : ''],
     ['Tareas terminadas', `${cuenta('hecho')} de ${TASKS.length}`, 'en testing; falta producción'],
-    ['En revisión o en curso', cuenta('revision') + cuenta('curso'), 'en Jira'],
+    ['En revisión o en proceso', cuenta('revision') + cuenta('curso'), 'con avance en Jira o en el acta'],
     ['Sin tarea en Jira', cuenta('sintarea'), 'camino crítico S4 a S6'],
-    ['Atrasadas', TASKS.filter(atrasada).length, 'su semana final ya pasó'],
+    ['Atrasadas', TASKS.filter(atrasada).length, 'pasó su cota o su semana final'],
     ['Decisiones vencidas', vencidas, 'del cliente, sin respuesta'],
-    ['Horas cobrables', `${String(C.horas.restantes).replace('.', ',')} h`, `al ${C.horas.corte}; ${String(C.horas.b1).replace('.', ',')} h en Bolsa 1`]
+    ['Horas cobrables', `${String(C.horas.restantes).replace('.', ',')} h`, `saldo de Bolsa 2 al ${C.horas.corte} (estimado); déficit ${String(Math.abs(C.horas.deficitB)).replace('.', ',')} h (esc. B)`]
   ];
   $('#kpis').innerHTML = kp.map(([l, v, s]) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
   const kc = { ok: 'var(--ok)', build: 'var(--build)', warn: 'var(--warn)', risk: 'var(--risk)', mock: 'var(--mock)' };
@@ -347,7 +358,7 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px
         const con = t.quien.filter(q => q !== p.id);
         return `<div class="task" id="${t.quien[0] === p.id ? 't-' + t.id : 't-' + t.id + '-' + p.id}">
           <div class="tline"><div class="ttxt">${esc(t.txt)}</div><a class="anchor" href="#t-${t.id}" title="Enlace a esta tarea">#</a></div>
-          <div class="tmeta">${pillT(t)}${atrasada(t) ? '<span class="pill late">Atrasada</span>' : ''}<span>${semTxt(t)}</span>${t.jira ? `<span>${esc(t.jira)}</span>` : ''}${con.length ? `<span>con ${con.map(corto).join(' y ')}</span>` : ''}${t.historias.map(hb).join('')}</div>
+          <div class="tmeta">${pillT(t)}${atrasada(t) ? '<span class="pill late">Atrasada</span>' : ''}<span>${semTxt(t)}</span>${cotaTxt(t)}${t.jira ? `<span>${esc(t.jira)}</span>` : ''}${con.length ? `<span>con ${con.map(corto).join(' y ')}</span>` : ''}${t.historias.map(hb).join('')}</div>
           ${t.nota ? `<div class="note">${esc(t.nota)}</div>` : ''}
           ${t.pantallas.length ? `<div class="chips" style="margin-top:6px">${t.pantallas.map(chip).join('')}</div>` : ''}
         </div>`;
