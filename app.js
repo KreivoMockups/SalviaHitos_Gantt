@@ -31,6 +31,17 @@ function getInfo(text) {
     return { id, level: id ? id.split('.').length : 1 };
 }
 const itemInfo = D.expectedItems.map(getInfo);
+const CIERRE_ADMIN_IDS = new Set(['8.1.3', '9.1.3', '11.1.2', '11.2.2', '12.1.3', '12.2.3']);
+function avanceTecnico(m) {
+    const prog = (m && m.itemProgress) || D.itemProgress || [];
+    const vals = [];
+    itemInfo.forEach((inf, i) => {
+        if (inf.level === 3 && !inf.id.startsWith('10.') && !CIERRE_ADMIN_IDS.has(inf.id) && prog[i] !== undefined) {
+            vals.push(prog[i]);
+        }
+    });
+    return vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : (m ? m.edt : 0);
+}
 
 function visible(idx) {
     const { id, level } = itemInfo[idx];
@@ -98,6 +109,8 @@ function renderKPIs() {
         { t: 'Bolsa 2 · MASP', v: `${fmt(m.cum.b2)} h`, s: `${pct(m.cum.b2, contrato.b2)} % de ${fmt(contrato.b2, 0)} h`, p: pct(m.cum.b2, contrato.b2), c: 'var(--accent2)' },
     ];
     if (m.cum && m.cum.b3 !== undefined) kpis.push({ t: 'Bolsa 3 · Reprocesos', v: `${fmt(m.cum.b3)} h`, s: `${fmt(m.hours.b3 || 0)} h en el mes · no se cobran ni suman al contrato`, p: pct(m.cum.b3, m.cum.total + m.cum.b3), c: '#94a3b8' });
+    const avTec = avanceTecnico(m);
+    kpis.push({ t: 'Avance técnico y desarrollo', v: `${avTec} %`, s: `93 ítems de producto/operación (sin DNDA, App Store ni encuestas) · EDT global: ${m.edt} %`, p: avTec, c: '#22c55e' });
     const cont = document.getElementById('kpis');
     cont.innerHTML = '';
     kpis.forEach(k => {
@@ -290,7 +303,7 @@ function renderResumenMes() {
             </div>
             <div class="text-right text-sm font-mono text-slate-400">
                 <p>${fmt(m.hours.total)} h en el mes · ${fmt(m.cum.total)} h acumuladas</p>
-                <p class="mt-1">Avance EDT: ${m.edt} %</p>
+                <p class="mt-1">Avance EDT global: ${m.edt} % · Técnico/desarrollo: ${avanceTecnico(m)} %</p>
             </div>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
