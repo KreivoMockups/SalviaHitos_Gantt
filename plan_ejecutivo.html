@@ -112,7 +112,6 @@ footer { margin-top: 44px; font: 12.5px var(--mono); color: var(--muted); border
 <mso:_ApprovalStatus msdt:dt="string">0</mso:_ApprovalStatus>
 <mso:_ApprovalAssignedTo msdt:dt="string"></mso:_ApprovalAssignedTo>
 <mso:_ApprovalRespondedBy msdt:dt="string"></mso:_ApprovalRespondedBy>
-<mso:_ApprovalSentBy msdt:dt="string"></mso:_ApprovalSentBy>
 </mso:CustomDocumentProperties>
 </xml><![endif]-->
 </head>
@@ -127,12 +126,12 @@ footer { margin-top: 44px; font: 12.5px var(--mono); color: var(--muted); border
   <header>
     <div class="eyebrow">SALVIA Etapa 2 · Plan del <span id="orig"></span> · actualizado al <span id="act"></span></div>
     <h1>Plan ejecutivo de cierre</h1>
-    <p class="lede">Una sola vista de lo que se trabajó, lo que está en desarrollo y las horas que quedan para asignar y cerrar el proyecto. Parte del plan ejecutivo del 15 de octubre y lo compara con el estado al corte del 10 de diciembre.</p>
+    <p class="lede">Una sola vista de lo que se trabajó, lo que está en desarrollo y las horas que quedan para asignar y cerrar el proyecto. Parte del plan ejecutivo del 15 de octubre y lo compara con el estado al corte del 10 de diciembre; las horas se expresan desde el dinero de cada bolsa (escenario B, 14 de diciembre) y cada módulo trae la fecha de entrega estimada por Kreivo.</p>
     <div class="meta" id="meta"></div>
   </header>
   <div class="grid kpis" id="kpis"></div>
   <nav class="secs">
-    <a href="#panorama">Panorama</a><a href="#modulos">Módulos</a><a href="#diciembre">Tablero de diciembre</a><a href="#original">Plan original vs resultado</a><a href="#horas">Horas</a><a href="#decisiones">Decisiones y riesgos</a><a href="#atrasadas">Tareas con cota vencida</a>
+    <a href="#panorama">Panorama</a><a href="#modulos">Módulos</a><a href="#diciembre">Tablero de diciembre</a><a href="#fechas">Fechas de Kreivo</a><a href="#original">Plan original vs resultado</a><a href="#pagos">Avance certificado y pagos</a><a href="#horas">Horas y dinero</a><a href="#decisiones">Decisiones y riesgos</a><a href="#atrasadas">Tareas con cota vencida</a>
   </nav>
 
   <section id="panorama">
@@ -153,17 +152,43 @@ footer { margin-top: 44px; font: 12.5px var(--mono); color: var(--muted); border
     <div class="board" id="board"></div>
   </section>
 
+  <section id="fechas">
+    <h2>Fechas de entrega de Kreivo</h2>
+    <p class="intro" id="fechas-intro"></p>
+    <div class="tw"><table id="fec-t"><thead><tr><th>Producto</th><th>Fecha estimada</th><th>Semana de cierre</th><th>Líder</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
   <section id="original">
     <h2>Plan original del 15 de octubre frente a lo ocurrido</h2>
     <p class="intro">Las cinco semanas del plan ejecutivo original y su resultado a la fecha de corte.</p>
     <div class="tw"><table class="tl" id="orig-t"><thead><tr><th>Semana</th><th>Lo previsto</th><th>Resultado al 10-dic</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <section id="pagos">
+    <h2>Avance certificado y facturación</h2>
+    <p class="intro">Tres lecturas distintas del avance, cada una con su fuente. No se suman ni se reemplazan entre sí.</p>
+    <div class="grid resumen" id="ind"></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr));margin-top:12px">
+      <div class="card"><h3>Informe de supervisión y gestión de pago</h3><div class="tw" style="margin-top:10px"><table id="inf-t"><tbody></tbody></table></div></div>
+      <div class="card"><h3>Cómo leerlo</h3><ul class="vlist" id="lect" style="margin-top:8px"></ul></div>
+    </div>
+    <h3 style="margin:18px 0 8px">Facturas y horas</h3>
+    <div class="tw"><table id="fac-t"><thead><tr><th>Factura</th><th>Mes</th><th class="num">Línea módulos (h)</th><th class="num">Línea app (h)</th><th class="num">Total con IVA</th><th>Estado frente al informe</th></tr></thead><tbody></tbody></table></div>
+    <h3 style="margin:18px 0 8px">Topes por bolsa en pesos</h3>
+    <p class="intro" style="margin-bottom:10px">La cláusula quinta del contrato fija la Bolsa A en $977.158.264 y la Bolsa B en $433.000.000 (suman $1.410.158.264). Kreivo calculó cada bolsa como horas por valor fijo ($978.434.496 y $431.723.768): la diferencia es de $1.276.232 entre las dos bolsas y el total no cambia. La cifra de $977.518.264 que traía la hoja de SALVIA era una transposición.</p>
+    <div class="tw"><table id="top-t"><thead><tr><th>Fuente</th><th class="num">Bolsa 1 ($)</th><th class="num">Bolsa 2 ($)</th><th class="num">Diferencia con el total del contrato ($)</th><th class="num">Margen B1 (h)</th><th class="num">Margen B2 (h)</th></tr></thead><tbody></tbody></table></div>
+    <p class="intro" style="margin:8px 0 0;font-size:13px">Margen = horas que caben en el tope menos lo ya facturado hasta la KV 111, con noviembre entero en la Bolsa 2 y las 95,5 h estimadas de diciembre: 3.671 h en la Bolsa 1 y 1.458,6 h en la Bolsa 2. Del margen de la Bolsa 2 quedan por ejecutar 198,3 h y de la Bolsa 1, 68,1 h.</p>
+    <div class="accion" style="margin-top:14px"><b>Preguntas para el cliente</b><ol class="vlist" id="preg" style="margin:4px 0 0"></ol></div>
+  </section>
+
   <section id="horas">
     <h2>Horas por asignar y cerrar</h2>
     <p class="intro" id="horas-intro"></p>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
-      <div class="card"><h3>Saldo de la Bolsa 2</h3><div class="tw" style="margin-top:10px"><table id="saldo-t"><tbody></tbody></table></div></div>
+    <h3 style="margin:18px 0 8px">Dinero por bolsa (escenario B)</h3>
+    <div class="tw"><table id="din-t"><thead><tr><th>Concepto</th><th class="num">Bolsa 1 ($)</th><th class="num">Bolsa 2 ($)</th><th class="num">Total ($)</th><th class="num">Horas</th></tr></thead><tbody></tbody></table></div>
+    <div class="accion" style="margin-top:14px"><b>Lo que asume Kreivo sin cargo (Bolsa 3)</b><ul class="vlist" id="kasume" style="margin:4px 0 0"></ul></div>
+    <div class="grid" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+      <div class="card"><h3>Saldo del contrato (Bolsa 1 + Bolsa 2)</h3><div class="tw" style="margin-top:10px"><table id="saldo-t"><tbody></tbody></table></div></div>
       <div class="card"><h3>Demanda pendiente y brecha</h3><div class="tw" style="margin-top:10px"><table id="dem-t"><thead><tr><th>Concepto</th><th class="num">Escenario B</th><th class="num">Escenario A</th></tr></thead><tbody></tbody></table></div></div>
     </div>
     <div class="card" style="margin-top:12px"><h3>Plan semanal de horas (S6 a S9)</h3><div class="hbar" id="hbar"></div><div class="legend" id="hleg"></div>
@@ -186,11 +211,12 @@ footer { margin-top: 44px; font: 12.5px var(--mono); color: var(--muted); border
   <footer id="foot"></footer>
 </div>
 
-<script src="cierre.js?v=20261210"></script>
-<script src="registry.js?v=20261210"></script>
+<script src="cierre.js?v=20261214"></script>
+<script src="registry.js?v=20261214"></script>
 <script>
 (() => {
-  const C = CIERRE, P = C.planEjecutivo, H = C.horas;
+  const C = CIERRE, P = C.planEjecutivo, H = C.horas, D = C.dinero, FK = C.fechasKreivo;
+  const m1 = v => '$ ' + (Number(v) / 1e6).toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' M';
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = s => document.querySelector(s);
   const n1 = v => Number(v).toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
@@ -212,9 +238,9 @@ footer { margin-top: 44px; font: 12.5px var(--mono); color: var(--muted); border
   const atr = TASKS.filter(atrasada);
   const sem = C.semanas[semHoy - 1];
   const kp = [
-    ['Saldo Bolsa 2', `${n1(H.restantes)} h`, `al ${H.corte} (estimado)`],
-    ['Demanda pendiente', `${n1(H.demandaB)} h`, `escenario B; A: ${n1(H.demandaA)} h`],
-    ['Déficit', `${n1(H.deficitB)} h`, `escenario B; A: ${n1(H.deficitA)} h`],
+    ['Por ejecutar del contrato', `${n1(H.restantes)} h`, `${m1(D.porEjecutar.total)} · B1 ${n1(H.b1)} h (${m1(D.porEjecutar.b1)}) · B2 ${n1(H.b2)} h (${m1(D.porEjecutar.b2)})`],
+    ['Demanda pendiente', `${n1(H.demandaB)} h`, `${m1(D.demanda.total)} · escenario B; A: ${n1(H.demandaA)} h`],
+    ['Déficit', `${n1(H.deficitB)} h`, `${m1(D.excedente.total)} que asume Kreivo · escenario B; A: ${n1(H.deficitA)} h`],
     ['Semana actual', sem ? `${semHoy} de ${C.semanas.length}` : '—', sem ? `${fmt(sem[1])} al ${fmt(sem[2])}` : 'fuera del plan'],
     ['Tareas en proceso', cuenta('curso') + cuenta('revision'), `de ${TASKS.length} del plan de cierre`],
     ['Atrasadas', atr.length, 'pasó su cota o su semana final']
@@ -230,14 +256,14 @@ footer { margin-top: 44px; font: 12.5px var(--mono); color: var(--muted); border
     ['Lo trabajado', trab.length, 'módulos cumplidos, en afinaciones o aprobados con ajustes', li(trab)],
     ['Lo que se desarrolla', des.length, 'módulos en desarrollo, mockup, ideación o cierre', li(des)],
     ['Lo que requiere decisión', rie.length, 'módulos sin aprobar o sin mockup', li(rie)],
-    ['Horas por asignar', n1(Math.abs(H.deficitB)) + ' h', `déficit de horas frente a la demanda (B); con garantía hasta ${H.garantiaMax} h`, `<ul><li>Saldo: ${n1(H.restantes)} h</li><li>Demanda: ${n1(H.demandaB)} h</li><li>Reserva de cierre: ${n1(H.reservaCierre)} h</li></ul>`]
+    ['Horas por asignar', n1(Math.abs(H.deficitB)) + ' h', `excedente de horas frente a la demanda (B) que asume Kreivo: ${m1(D.excedente.total)}`, `<ul><li>Por ejecutar: ${n1(H.restantes)} h (${m1(D.porEjecutar.total)})</li><li>Demanda: ${n1(H.demandaB)} h (${m1(D.demanda.total)})</li><li>Reserva de cierre: ${n1(H.reservaCierre)} h</li></ul>`]
   ].map(([t, v, s, l]) => `<div class="card"><h3>${t}</h3><div class="big">${v}</div><div class="intro" style="margin:4px 0 0;font-size:13.5px">${s}</div>${l}</div>`).join('');
 
   // Módulos
   $('#mods').innerHTML = mods.map(m => `<article class="card mod ${/Módulo 5/.test(m.nombre) ? 'm5' : ''}" style="--k:${cv(m.clave)}">
     <h3>${esc(m.nombre)}</h3><div class="prev">Previsto: ${esc(m.previsto)}</div>
     <div class="ln"><span class="pill c-${color[m.clave] || 'mock'}">${esc(m.etiqueta)}</span> ${esc(m.corto)}</div>
-    <p>${esc(m.detalle)}</p><div class="src">${esc(m.fuente)}</div></article>`).join('');
+    ${FK.modulos[m.nombre] ? `<div class="ln" style="font-weight:500"><span class="pill c-accent">Entrega Kreivo</span> ${esc(FK.modulos[m.nombre])}</div>` : ''}<p>${esc(m.detalle)}</p><div class="src">${esc(m.fuente)}</div></article>`).join('');
 
   // Tablero
   $('#board').innerHTML = P.diciembre.map((c, i) => `<div class="col ${i + 6 === semHoy ? 'now' : ''}"><h3>${esc(c.titulo)}${i + 6 === semHoy ? ' · hoy' : ''}</h3><div class="tag">${esc(c.tag)}</div><div class="foco">${esc(c.foco)}</div>
@@ -247,8 +273,8 @@ footer { margin-top: 44px; font: 12.5px var(--mono); color: var(--muted); border
   $('#orig-t tbody').innerHTML = P.original_semanas.map(([s, p, r]) => `<tr><td>${esc(s)}</td><td>${esc(p)}</td><td>${esc(r)}</td></tr>`).join('');
 
   // Horas
-  $('#horas-intro').textContent = `El saldo oficial de la Bolsa 2 es ${n1(H.saldo25nov)} h al 25-nov menos ${n1(H.consumoDic)} h estimadas de diciembre (1 al 10-dic) = ${n1(H.restantes)} h. El consumo de diciembre es una estimación a partir de Jira y de commits, no horas de TimeLogs.`;
-  $('#saldo-t tbody').innerHTML = [['Saldo al 25-nov', H.saldo25nov], ['Consumo estimado de diciembre (1 al 10)', -H.consumoDic]].map(([a, b]) => `<tr><td>${a}</td><td class="num">${n1(b)} h</td></tr>`).join('') + `<tr class="tot"><td>Saldo Bolsa 2 al ${esc(H.corte)}</td><td class="num">${n1(H.restantes)} h</td></tr>`;
+  $('#horas-intro').textContent = `El escenario B se mide en dinero: cada bolsa tiene su tope en pesos y las horas son una referencia (pesos ÷ $261.334, valor hora con IVA). Con noviembre completo en la Bolsa 2 el saldo tras la KV 111 es ${m1(D.saldoNov.total)} (${n1(D.saldoNov.h)} h); descontadas ${n1(D.dic.h)} h estimadas de diciembre (${m1(D.dic.b2)}), quedan por ejecutar ${m1(D.porEjecutar.total)} (${n1(H.restantes)} h). El consumo de diciembre es una estimación a partir de Jira y de commits, no horas de TimeLogs.`;
+  $('#saldo-t tbody').innerHTML = [['Saldo tras noviembre (KV 111)', H.saldo25nov], ['Consumo estimado de diciembre (1 al 10)', -H.consumoDic]].map(([a, b]) => `<tr><td>${a}</td><td class="num">${n1(b)} h</td></tr>`).join('') + `<tr class="tot"><td>Por ejecutar del 11 al 31-dic (Bolsa 1 + Bolsa 2)</td><td class="num">${n1(H.restantes)} h</td></tr>`;
   $('#dem-t tbody').innerHTML = [
     ['Pendiente de desarrollo', H.pendienteB, H.pendienteA],
     ['Historias (descargas, feminicidio, SIVIGE, alerta)', H.historiasB, H.historiasA],
@@ -256,6 +282,27 @@ footer { margin-top: 44px; font: 12.5px var(--mono); color: var(--muted); border
     `<tr class="tot"><td>Demanda total</td><td class="num">${n1(H.demandaB)} h</td><td class="num">${n1(H.demandaA)} h</td></tr>
      <tr><td>Disponible para desarrollo</td><td class="num">${n1(H.disponibleB)} h</td><td class="num">${n1(H.disponibleA)} h</td></tr>
      <tr class="tot"><td>Déficit</td><td class="num neg">${n1(H.deficitB)} h</td><td class="num neg">${n1(H.deficitA)} h</td></tr>`;
+  const ff = v => v == null ? '' : Number(v).toLocaleString('es-CO', { maximumFractionDigits: 0 });
+  $('#din-t tbody').innerHTML = [
+    ['Tope del contrato (cláusula quinta)', D.tope.b1, D.tope.b2, D.tope.total, `${n1(D.topeH.b1)} + ${n1(D.topeH.b2)}`],
+    ['Facturado de febrero a octubre', D.factOct.b1, D.factOct.b2, D.factOct.total, '3.671 + 1.144'],
+    ['Noviembre · KV 111 (todo en la Bolsa 2)', 0, D.nov.b2, D.nov.total, n1(D.nov.h)],
+    ['Saldo tras noviembre', D.saldoNov.b1, D.saldoNov.b2, D.saldoNov.total, `${n1(D.saldoNov.h1)} + ${n1(D.saldoNov.h2)}`],
+    ['Diciembre ya reportado (1 al 10, estimado)', 0, D.dic.b2, D.dic.b2, n1(D.dic.h)],
+    ['Por ejecutar del 11 al 31-dic', D.porEjecutar.b1, D.porEjecutar.b2, D.porEjecutar.total, `${n1(D.porEjecutar.h1)} + ${n1(D.porEjecutar.h2)}`],
+    ['Demanda pendiente (escenario B)', null, null, D.demanda.total, n1(D.demanda.h)],
+    ['Excedente que asume Kreivo', null, null, D.excedente.total, n1(D.excedente.h)]
+  ].map(([a, b, c, d, h], i) => `<tr class="${[3, 5, 7].includes(i) ? 'tot' : ''}"><td>${a}</td><td class="num">${ff(b)}</td><td class="num">${ff(c)}</td><td class="num">${ff(d)}</td><td class="num">${h}</td></tr>`).join('');
+  $('#kasume').innerHTML = [
+    `Excedente de la demanda sobre el dinero por ejecutar: ${n1(D.excedente.h)} h (${m1(D.excedente.total)}).`,
+    `Garantías pendientes: ${n1(D.garPend.h)} h (${m1(D.garPend.total)}). Otras ${n1(D.garCons.h)} h (${m1(D.garCons.total)}) ya van dentro de las 95,5 h reportadas y solo se recuperan si la supervisión acepta la garantía.`,
+    `Capacitaciones: ${n1(D.cap.h)} h (${m1(D.cap.total)}). DNDA, publicación y código fuente: ${n1(D.dnda.h)} h (${m1(D.dnda.total)}).`,
+    `Total: ${n1(D.kreivoAsume.h)} h, ${m1(D.kreivoAsume.total)} con IVA (${m1(D.kreivoAsume.sinIva)} sin IVA).`
+  ].map(x => `<li>${x}</li>`).join('');
+  // Fechas de Kreivo
+  const fd = d => { const [, mm, dd] = d.split('-'); return `${+dd}-${MES[mm - 1]}`; };
+  $('#fechas-intro').textContent = `Fecha estimada de entrega de cada producto según el informe técnico de diciembre revisado por Kreivo (${FK.corte}). Kreivo se comprometió con la supervisión a cerrar el proyecto el ${FK.compromiso.split('-').reverse().join('-')}. Las fechas son estimadas y se confirman en el comité semanal.`;
+  $('#fec-t tbody').innerHTML = FK.productos.map(f => `<tr><td>${esc(f.producto)}</td><td class="num">${fd(f.fecha)}</td><td>${f.fecha <= '2026-12-19' ? 'Semana 8 (14 al 19-dic)' : 'Semana 9 (21 al 31-dic)'}</td><td>${esc(f.lider)}</td></tr>`).join('');
   const sw = H.semanas, tw = sw.reduce((a, b) => a + b, 0), cc = ['var(--ok)', 'var(--build)', 'var(--warn)', 'var(--accent)'];
   $('#hbar').innerHTML = sw.map((v, i) => `<i style="width:${v / tw * 100}%;background:${cc[i]}" title="S${i + 6}: ${n1(v)} h"></i>`).join('');
   $('#hleg').innerHTML = sw.map((v, i) => `<span><i style="background:${cc[i]}"></i>S${i + 6}: ${n1(v)} h</span>`).join('') + `<span>Total del plan: ${n1(tw)} h</span>`;
@@ -273,6 +320,32 @@ footer { margin-top: 44px; font: 12.5px var(--mono); color: var(--muted); border
     const [l, c] = C.estadosTarea[t.estado];
     return `<tr><td><a href="instrucciones.html#t-${t.id}">${esc(t.txt)}</a></td><td>${t.quien.map(q => esc(per[q].nombre.split(' ')[0])).join(', ')}</td><td><span class="pill c-${c}">${l}</span>${atrasada(t) ? ' <span class="pill late">Atrasada</span>' : ''}</td><td class="num">${fmt(t.cota)}</td><td>${esc(rev)}</td></tr>`;
   }).join('');
+
+
+  // Avance certificado y pagos
+  const PG = C.pagos, CE = (typeof DASHBOARD_DATA !== 'undefined' && DASHBOARD_DATA.meta.certificado) || {};
+  const money = v => Number(v).toLocaleString('es-CO', { maximumFractionDigits: 0 });
+  const money2 = v => Number(v).toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const edtNow = (typeof DASHBOARD_DATA !== 'undefined') ? DASHBOARD_DATA.meta.edt : '';
+  const ind = [
+    ['Avance físico certificado', `${n1(CE.fisico)} %`, `Supervisión, al ${CE.fisicoCorte}. Equivale a las horas aprobadas para pago (4.815 de 5.396 h).`, 'var(--ok)'],
+    ['Horas facturadas', `${n1(CE.horasFacturadas)} %`, `${CE.horasFacturadasTexto}. Es horas facturadas, no avance funcional.`, 'var(--build)'],
+    ['Avance de la EDT', `${edtNow} %`, 'Promedio de las 103 actividades de la malla; incluye entendimiento, desarrollo, pruebas, producción y cierre.', 'var(--accent)'],
+    ['Pantallas en producción', `${CE.pantallasProd} %`, `${CE.pantallasConstruidas} % si se cuentan las que están en testing o revisión. ${CE.pantallasFuente}.`, 'var(--warn)'],
+    ['Obligación 9 · recibo en producción', `${n1(CE.obl9)} %`, 'Sin acta de recibo del ambiente de producción; sube cuando se entregue.', 'var(--risk)']
+  ];
+  $('#ind').innerHTML = ind.map(([t, v, s, k]) => `<div class="card" style="border-left:5px solid ${k}"><h3>${t}</h3><div class="big">${v}</div><div class="intro" style="margin:6px 0 0;font-size:13px">${esc(s)}</div></div>`).join('');
+  const I = PG.informe;
+  $('#inf-t tbody').innerHTML = [
+    ['Formato y periodo', `${I.formato} · ${I.periodo} · ${I.tipo}`], ['Supervisión', I.supervisora], ['Valor del contrato', `$ ${money(I.valorContrato)}`],
+    ['Pagos aprobados previamente', `$ ${money2(I.pagosPrevios)}`], ['Autorizado en el informe', `$ ${money2(I.autorizado)}`], ['Saldo por pagar', `$ ${money2(I.saldoPorPagar)}`],
+    ['Avance físico programado y cumplido', `${n1(I.fisico)} %`]
+  ].map(([a, b]) => `<tr><td>${a}</td><td class="num">${esc(b)}</td></tr>`).join('');
+  $('#lect').innerHTML = PG.lecturas.map(l => `<li>${esc(l)}</li>`).join('');
+  $('#fac-t tbody').innerHTML = PG.facturas.map(f => `<tr><td>${f.n}</td><td>${f.mes}</td><td class="num">${n1(f.b1)}</td><td class="num">${n1(f.b2)}</td><td class="num">$ ${money(f.total)}</td><td>${esc(f.estado)}</td></tr>`).join('') +
+    `<tr class="tot"><td>Total</td><td></td><td class="num">${n1(PG.facturas.reduce((a, f) => a + f.b1, 0))}</td><td class="num">${n1(PG.facturas.reduce((a, f) => a + f.b2, 0))}</td><td class="num">$ ${money(PG.valorFacturado)}</td><td>${n1(PG.horasFacturadas)} h facturadas</td></tr>`;
+  $('#top-t tbody').innerHTML = PG.topes.map(t => `<tr><td>${esc(t.fuente)}</td><td class="num">${money(t.b1)}</td><td class="num">${money(t.b2)}</td><td class="num ${t.dif ? 'neg' : ''}">${money(t.dif)}</td><td class="num">${n1(t.margenB1)}</td><td class="num">${n1(t.margenB2)}</td></tr>`).join('');
+  $('#preg').innerHTML = PG.preguntas.map(q => `<li>${esc(q)}</li>`).join('');
 
   $('#foot').innerHTML = `Fuentes: ${esc(C.fuentes)}. El detalle de cada tarea está en <a href="instrucciones.html">Instrucciones de cierre</a>; los datos de hitos y horas, en el <a href="index.html">dashboard de hitos</a>. El módulo 5 se registra como cumplido según lo manifestado por el cliente; la respuesta escrita del 9-dic aún pide los soportes cronológicos.`;
 })();
